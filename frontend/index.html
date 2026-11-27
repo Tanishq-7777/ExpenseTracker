@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker — Powered by Graftcode</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Expense Tracker</h1>
+          <p class="subtitle">Python backend connected directly via Graftcode</p>
+        </div>
+        <div id="connection-badge" class="badge badge-connecting">
+          Connecting to Graftcode...
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Expense summary cards">
+        <article class="card card-total">
+          <span class="card-label">Total Expenses</span>
+          <strong id="total-amount" class="card-value">$0.00</strong>
+          <span id="total-filter-note" class="card-meta">All categories</span>
+        </article>
+
+        <article class="card card-category" data-category="Food">
+          <span class="card-label">Food</span>
+          <strong id="sum-Food" class="card-value">$0.00</strong>
+          <span id="count-Food" class="card-meta">0 items</span>
+        </article>
+
+        <article class="card card-category" data-category="Travel">
+          <span class="card-label">Travel</span>
+          <strong id="sum-Travel" class="card-value">$0.00</strong>
+          <span id="count-Travel" class="card-meta">0 items</span>
+        </article>
+
+        <article class="card card-category" data-category="Shopping">
+          <span class="card-label">Shopping</span>
+          <strong id="sum-Shopping" class="card-value">$0.00</strong>
+          <span id="count-Shopping" class="card-meta">0 items</span>
+        </article>
+
+        <article class="card card-category" data-category="Other">
+          <span class="card-label">Other</span>
+          <strong id="sum-Other" class="card-value">$0.00</strong>
+          <span id="count-Other" class="card-meta">0 items</span>
+        </article>
+      </section>
+
+      <main class="dashboard-grid">
+        <section class="panel" aria-labelledby="add-expense-heading">
+          <h2 id="add-expense-heading">Add Expense</h2>
+          <form id="expense-form" class="expense-form">
+            <div class="field">
+              <label for="expense-name">Expense Name</label>
+              <input
+                id="expense-name"
+                name="name"
+                type="text"
+                placeholder="e.g. Lunch, Train ticket, Groceries"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="field">
+              <label for="expense-amount">Amount ($)</label>
+              <input
+                id="expense-amount"
+                name="amount"
+                type="number"
+                step="0.01"
+                min="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="expense-category">Category</label>
+              <select id="expense-category" name="category" required>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="expense-date">Date</label>
+              <input id="expense-date" name="date" type="date" required />
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-primary">
+              Add Expense
+            </button>
+            <p id="form-error" class="error-text" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="expenses-list-heading">
+          <div class="panel-header">
+            <h2 id="expenses-list-heading">Expenses</h2>
+            <div class="filter-group">
+              <label for="category-filter">Filter:</label>
+              <select id="category-filter" aria-label="Filter expenses by category">
+                <option value="All">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="table-error" class="error-text" role="alert" hidden></div>
+
+          <div class="table-wrapper">
+            <table class="expense-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th class="num-col">Amount</th>
+                  <th class="action-col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="expense-tbody">
+                <tr>
+                  <td colspan="5" class="empty-state">Loading expenses...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

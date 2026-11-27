@@ -1,0 +1,6 @@
+[project]
+name = "expense-tracker-service"
+version = "1.0.0"
+description = "Graftcode-exposed Python backend for the Expense Tracker application"
+requires-python = ">=3.10"
+dependencies = []

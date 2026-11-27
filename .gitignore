@@ -1,0 +1,12 @@
+# Dependencies and generated files
+node_modules/
+__pycache__/
+*.py[cod]
+.graftcode/
+gg.exe
+graft.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
